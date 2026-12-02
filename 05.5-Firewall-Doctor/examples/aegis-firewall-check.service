@@ -1,0 +1,54 @@
+[Unit]
+Description=AEGIS Firewall Doctor read-only evidence collection (manual sample, NOT firewall enforcement)
+Documentation=https://github.com/Ozhana/Fedora_Hardening_for_Surface/tree/main/05.5-Firewall-Doctor
+After=firewalld.service NetworkManager.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/bash -p -- /usr/local/libexec/aegis/firewall/aegis-firewall-doctor.sh audit
+RemainAfterExit=no
+Restart=no
+TimeoutStartSec=180
+TimeoutStopSec=12
+KillMode=control-group
+UMask=0077
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+# Keep host network namespace so measurements represent the real system.
+# CAP_NET_ADMIN is needed for some nft observations. This capability ALSO
+# permits network mutations if the trusted executable is compromised:
+# this unit is NOT an enforced read-only privilege boundary.
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+SystemCallFilter=~io_uring_setup io_uring_enter io_uring_register
+IPAddressDeny=any
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+
+LimitAS=768M
+LimitCPU=15:17
+LimitCORE=0
+MemoryMax=768M
+TasksMax=32
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=aegis-firewall-doctor
+
+# Deliberately no [Install] section; sample is NOT auto-enabled.
+# Do not mistake journald output for an anonymized report.
