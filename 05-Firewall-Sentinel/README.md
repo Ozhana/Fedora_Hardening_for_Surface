@@ -854,9 +854,9 @@ sudo journalctl -b -u aegis-firewall-sentinel.service -n 100 --no-pager</code></
 <table>
 <thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
 <tbody><tr><td valign="top">
-<h3>Integrity, privacy, and distribution</h3><p>Every source/document/test file is listed in <code>SHA256SUMS</code>; test with <code>sha256sum -c SHA256SUMS</code>. No machine-specific Wi-Fi interface, home directory or trusted connection UUID should be committed. GitHub SHA-256 manifest integrity is not a detached, independently verified signature. The root-owned runtime was intentionally unchanged in this documentation release. See [Changelog](docs/CHANGELOG.md) and [Field evidence](docs/FIELD_ACCEPTANCE.md).</p>
+<h3>Integrity, privacy, and distribution</h3><p>Every source/document/test file is listed in <code>SHA256SUMS</code>; test with <code>sha256sum -c SHA256SUMS</code>. No machine-specific Wi-Fi interface, home directory or trusted connection UUID should be committed. GitHub SHA-256 manifest integrity is not a detached, independently verified signature. The root-owned runtime was intentionally unchanged in this documentation release. See <a href="docs/CHANGELOG.md">Changelog</a> and <a href="docs/FIELD_ACCEPTANCE.md">Field evidence</a>.</p>
 </td><td valign="top">
-<h3>Bütünlük, mahremiyet ve dağıtım</h3><p>Bütün kaynak/belge/test dosyaları <code>SHA256SUMS</code> içinde yer alır; <code>sha256sum -c SHA256SUMS</code> ile denetle. Makineye özel Wi-Fi arayüzü, ev dizini ve güvenilir bağlantı UUID’si GitHub’a aktarılmamalıdır. GitHub SHA-256 manifesti bağımsız doğrulanmış ayrık imza değildir. Bu dokümantasyon sürümünde root-owned Python runtime bilerek değiştirilmedi. [Değişiklikler](docs/CHANGELOG.md) ve [Saha kanıtları](docs/FIELD_ACCEPTANCE.md).</p>
+<h3>Bütünlük, mahremiyet ve dağıtım</h3><p>Bütün kaynak/belge/test dosyaları <code>SHA256SUMS</code> içinde yer alır; <code>sha256sum -c SHA256SUMS</code> ile denetle. Makineye özel Wi-Fi arayüzü, ev dizini ve güvenilir bağlantı UUID’si GitHub’a aktarılmamalıdır. GitHub SHA-256 manifesti bağımsız doğrulanmış ayrık imza değildir. Bu dokümantasyon sürümünde root-owned Python runtime bilerek değiştirilmedi. <a href="docs/CHANGELOG.md">Değişiklikler</a> ve <a href="docs/FIELD_ACCEPTANCE.md">Saha kanıtları</a>.</p>
 </td></tr></tbody></table>
 
 
