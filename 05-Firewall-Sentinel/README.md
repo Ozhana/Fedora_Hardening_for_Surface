@@ -156,9 +156,6 @@ sudo setfont</code></pre>
 <table>
 <thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
 <tbody><tr><td valign="top">
-<h3>Review and apply from the SAME TTY</h3><table>
-<thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
-<tbody><tr><td valign="top">
 <h3>Review and apply from the SAME TTY</h3><p>Declare the runtime path in the TTY shell, inspect plan defaults, then apply and type the **current** `APPLY &lt;PLAN_SHA256&gt;` prompt exactly. Different machines/plans have different hashes. This changes firewall/systemd and may disconnect the host.</p><p><b>Command</b></p><pre><code>AEGIS=/usr/local/libexec/aegis/firewall-sentinel/aegis-firewall-sentinel.py
 sudo /usr/bin/python3 -I &quot;$AEGIS&quot; plan
 sudo /usr/bin/python3 -I &quot;$AEGIS&quot; apply</code></pre><p><b>Expected success marker (illustrative)</b></p><pre><code>ACTION=apply | PLAN_SHA256=&lt;CURRENT_SHA256&gt;
