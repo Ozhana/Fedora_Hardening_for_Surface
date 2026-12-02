@@ -1,0 +1,8 @@
+# Local private evidence: never upload raw reports
+reports/
+logs/
+*.log
+.env
+__pycache__/
+.DS_Store
+*.tmp
