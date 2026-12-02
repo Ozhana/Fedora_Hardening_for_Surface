@@ -42,7 +42,7 @@ sudo setfont
 
 `setfont` çoğunlukla sessizdir ve yalnızca konsolun yazı boyutunu **geçici** değiştirir; firewall ayarı yapmaz. Font mevcut değilse `/usr/lib/kbd/consolefonts/` altında yüklü seçeneklere bak. `loginctl` ile `Class=user`, `Type=tty`, `Active=yes`, `Remote=no` doğrulanmadan `apply` yapma. **`apply` ile `verify` arasında masaüstüne dönme.** `COMMITTED` ve `VERIFIED` aynı TTY'de görüldükten sonra test cihazında `Alt+F2` ile masaüstüne döndük; başka sistemlerde `Ctrl+Alt+F2` gerekebilir. Grafik VT numarası farklı olabilir.
 
-Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç.Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç. Grafik terminaldeki `/dev/pts/0` gerçek TTY değildir. Siyah konsolda:
+Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç. Grafik terminaldeki `/dev/pts/0` gerçek TTY değildir. Siyah konsolda:
 
 ```bash
 tty
