@@ -1,5 +1,13 @@
 # Revision history
 
+## Documentation rendering maintenance (2026-12-02)
+
+- Corrected GitHub README rendering inside the 70 bilingual HTML tables: converted unprocessed inline Markdown in **41 paragraphs and 44 headings** to explicit HTML `<strong>` and `<code>` formatting.
+- Added an offline documentation contract check to prevent unrendered `**bold**` and backtick code markers inside HTML `<p>` / `<h3>` elements.
+- Preserved every command, bilingual layout, independent Arabic guide, user safety notes, acceptance evidence, and preflight behavior.
+- **The proven `0.9.0-alpha2-review5` Python runtime and firewall policy are unchanged.** No firewall command or service operation was executed by this documentation-only update.
+- This release performs source-level structure and integrity checks; final GitHub browser rendering was not independently screenshot-validated.
+
 ## 0.9.0-alpha2-review5 — Fedora field-verified alpha (2026-11-21)
 
 - Corrected nftables payload construction in `sync_trusted_interfaces()`: actual LF between `flush set` and `add element` commands, rather than literal `\n`.
