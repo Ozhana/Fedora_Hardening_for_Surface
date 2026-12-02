@@ -29,7 +29,7 @@ If a prior attempt left a failed systemd unit, inspect its transaction rollback,
 
 Use `Ctrl+Alt+F3` and **log in as the regular user**. A desktop pseudoterminal (`/dev/pts/*`) is deliberately not accepted for firewall-changing actions. **High-DPI text console:** After logging in on TTY3, confirm `tty` prints `/dev/tty3`. If text is tiny and the font exists, run `test -f /usr/lib/kbd/consolefonts/latarcyrheb-sun32.psfu.gz && sudo setfont latarcyrheb-sun32` in that physical console; it usually prints no output, makes text larger, and does not touch firewall settings. `sudo setfont` restores the default font. If the keyboard shortcut fails, `sudo chvt 3` from the GUI switches to TTY3; then log in normally. **Do not return to the graphical terminal between `apply` and `verify`.** After both `COMMITTED` and `VERIFIED`, the test machine returned to the desktop with `Alt+F2` from the TTY (some systems require `Ctrl+Alt+F2`; GUI VT numbers vary).
 
-From the **physical** console:From the **physical** console:
+From the **physical** console:
 
 ```bash
 tty
