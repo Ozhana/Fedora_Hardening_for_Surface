@@ -120,6 +120,45 @@ Seat=seat0</code></pre>
 <table>
 <thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
 <tbody><tr><td valign="top">
+<h3>High-DPI physical TTY: make small console text readable</h3>
+<p>On Fedora Workstation, <code>Ctrl+Alt+F3</code> opens a real text console (Surface keyboards may need <code>Fn</code>). If the shortcut fails, run <code>sudo chvt 3</code> <b>in the graphical terminal</b> to switch screens; do not continue executing Sentinel commands in that graphical terminal. At <code>fedora login:</code>, sign in using your ordinary user account. Once logged in on the <b>physical console</b>, use the following. This only changes the visible console font temporarily; it does not alter firewall, DNS or <code>/etc/vconsole.conf</code>.</p>
+<p><b>Commands (TTY only)</b></p><pre><code>tty
+# Expected: /dev/tty3
+# If this installed 32-pixel console font is available:
+test -f /usr/lib/kbd/consolefonts/latarcyrheb-sun32.psfu.gz &amp;&amp; sudo setfont latarcyrheb-sun32
+# Optional: restore the default font
+sudo setfont</code></pre>
+<p><b>Expected:</b> The font-size command may print nothing; the characters become visibly larger. If that file is absent, inspect the installed fonts in <code>/usr/lib/kbd/consolefonts/</code> rather than guessing or installing packages during <code>apply</code>. Enlarging letters does <b>not</b> authenticate your session: require <code>Class=user</code>, <code>Type=tty</code>, <code>Active=yes</code>, <code>Remote=no</code> and your active seat in the <code>loginctl</code> output above.</p>
+</td><td valign="top">
+<h3>Yüksek DPI fiziksel TTY: küçücük konsol yazılarını büyüt</h3>
+<p>Fedora masaüstünden <code>Ctrl+Alt+F3</code> ile gerçek metin konsoluna geç (Surface klavyesinde <code>Fn</code> gerekebilir). Kısayol çalışmazsa <b>grafik terminalde</b> <code>sudo chvt 3</code> kullan; ardından Sentinel komutlarına grafik terminalde devam etme. <code>fedora login:</code> ekranında normal kullanıcı hesabınla oturum aç. Aşağıdaki komutları <b>fiziksel konsolda</b> çalıştır. Yalnızca görünür font geçici olarak değişir; firewall, DNS veya <code>/etc/vconsole.conf</code> değişmez.</p>
+<p><b>Komutlar (yalnızca TTY içinde)</b></p><pre><code>tty
+# Beklenen: /dev/tty3
+# 32 piksellik font yüklüyse:
+test -f /usr/lib/kbd/consolefonts/latarcyrheb-sun32.psfu.gz &amp;&amp; sudo setfont latarcyrheb-sun32
+# İsteğe bağlı: varsayılan fontu yeniden yükle
+sudo setfont</code></pre>
+<p><b>Beklenen:</b> Font komutu sessiz tamamlanabilir; harfler belirgin biçimde büyür. Dosya yoksa <code>/usr/lib/kbd/consolefonts/</code> altında yüklü fontları incele; <code>apply</code> sırasında paket kurma. Yazıyı büyütmek <b>oturum yetkisi doğrulaması değildir</b>: yukarıdaki <code>loginctl</code> çıktısında <code>Class=user</code>, <code>Type=tty</code>, <code>Active=yes</code>, <code>Remote=no</code> ve etkin yerel seat aranır.</p>
+</td></tr></tbody></table>
+
+<table>
+<thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
+<tbody><tr><td valign="top">
+<h3>Keep apply and verify in the same TTY; only then return to desktop</h3>
+<p>Do <b>not</b> switch back to the GUI after <code>apply</code> but before <code>verify</code>. On the tested machine, switching away made the TTY session inactive, so running <code>apply</code> from <code>/dev/pts/0</code> was refused. When <code>COMMITTED:</code> and an independent <code>VERIFIED:</code> have both appeared, return to the GUI: <code>Alt+F2</code> worked from the text console on the tested Fedora system; some installations use <code>Ctrl+Alt+F2</code>. The GUI virtual-terminal number is host-specific.</p>
+<p><b>Expected:</b> <code>COMMITTED: T-…</code>, then <code>VERIFIED: … runtime table match.</code>. Read-only <code>status</code> and <code>monitor-now</code> may then be run from a desktop terminal.</p>
+</td><td valign="top">
+<h3>Apply ve verify aynı TTY’de; yalnız sonra masaüstüne dönüş</h3>
+<p><code>apply</code> sonrasında <code>verify</code> bitmeden <b>grafik masaüstüne dönme</b>. Bizim testimizde konsoldan çıkınca TTY oturumu pasifleşti ve grafik <code>/dev/pts/0</code> üzerinden <code>apply</code> reddedildi. Hem <code>COMMITTED:</code> hem bağımsız <code>VERIFIED:</code> göründükten sonra masaüstüne dön: denenen Fedora sisteminde siyah konsoldan <code>Alt+F2</code> çalıştı; bazı sistemlerde <code>Ctrl+Alt+F2</code> gerekir. Grafik oturumun sanal konsol numarası sistemden sisteme değişebilir.</p>
+<p><b>Beklenen:</b> Önce <code>COMMITTED: T-…</code>, sonra <code>VERIFIED: … runtime table match.</code>. Ardından masaüstü terminalinde salt-okunur <code>status</code> ve <code>monitor-now</code> kullanılabilir.</p>
+</td></tr></tbody></table>
+
+<table>
+<thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
+<tbody><tr><td valign="top">
+<h3>Review and apply from the SAME TTY</h3><table>
+<thead><tr><th width="50%">ENGLISH 🇬🇧</th><th width="50%">TÜRKÇE 🇹🇷</th></tr></thead>
+<tbody><tr><td valign="top">
 <h3>Review and apply from the SAME TTY</h3><p>Declare the runtime path in the TTY shell, inspect plan defaults, then apply and type the **current** `APPLY &lt;PLAN_SHA256&gt;` prompt exactly. Different machines/plans have different hashes. This changes firewall/systemd and may disconnect the host.</p><p><b>Command</b></p><pre><code>AEGIS=/usr/local/libexec/aegis/firewall-sentinel/aegis-firewall-sentinel.py
 sudo /usr/bin/python3 -I &quot;$AEGIS&quot; plan
 sudo /usr/bin/python3 -I &quot;$AEGIS&quot; apply</code></pre><p><b>Expected success marker (illustrative)</b></p><pre><code>ACTION=apply | PLAN_SHA256=&lt;CURRENT_SHA256&gt;
