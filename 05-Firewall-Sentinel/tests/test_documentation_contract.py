@@ -45,6 +45,7 @@ class DocumentationContract(unittest.TestCase):
                 text = re.sub(r'<code(?:\s[^>]*)?>.*?</code>', '', match.group(1), flags=re.DOTALL)
                 self.assertNotIn('**', text, f'Unrendered bold Markdown in <{tag}>')
                 self.assertNotIn('`', text, f'Unrendered code Markdown in <{tag}>')
+                self.assertNotRegex(text, r'\[[^\]]+\]\([^)]+\)', f'Unrendered Markdown link in <{tag}>')
 
     def test_private_machine_identity_not_published(self):
         # Generalized privacy guards: no actual user home, hardware-specific Wi-Fi
