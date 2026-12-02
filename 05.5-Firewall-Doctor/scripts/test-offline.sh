@@ -17,7 +17,7 @@ grep -Fq '/usr/local/libexec/aegis/firewall/aegis-firewall-doctor.sh audit' ./ex
 ! grep -Eq '^\[Install\]|^WantedBy=|^RequiredBy=' ./examples/aegis-firewall-check.service
 grep -Fq 'ENGLISH' ./README.md
 grep -Fq 'TÜRKÇE' ./README.md
-grep -Fq 'الدليل' ./README_AR.md
+grep -Fq 'دليل عربي مستقل' ./README_AR.md
 # Help invokes original CLI code (no firewall mutation); no live system audit.
 output=$(/usr/bin/bash -p -- ./aegis-firewall-doctor.sh --help)
 [[ "$output" == *'audit|validate|plan'* ]]
