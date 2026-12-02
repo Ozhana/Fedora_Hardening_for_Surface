@@ -28,7 +28,21 @@ bash ./install-preflight.sh
 
 Önce temel `04-Network-Hardening` katmanının **gerçek makinede uygulanmış ve doğrulanmış** olması şart. Preflight `PREFLIGHT_OK` vermeden devam edilmez. Preflight çalışan Python dosyasını atomik olarak günceller ama **güvenlik duvarını uygulamaz**.
 
-Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç. Grafik terminaldeki `/dev/pts/0` gerçek TTY değildir. Siyah konsolda:
+### Surface / yüksek DPI konsol: TTY3 ve büyük yazı
+
+Grafik terminalde `tty` çıktısı `/dev/pts/0` olabilir; bu **gerçek fiziksel TTY değildir**. Klavyeden `Ctrl+Alt+F3` ile siyah konsola geç (Surface cihazlarda `Fn` gerekebilir). Kısayol çalışmıyorsa **yalnızca grafik terminalden** `sudo chvt 3` komutunu çalıştır. `fedora login:` ekranında normal kullanıcı hesabınla yeni oturum aç. Siyah konsolda yazılar küçükse:
+
+```bash
+tty
+# Beklenen: /dev/tty3
+test -f /usr/lib/kbd/consolefonts/latarcyrheb-sun32.psfu.gz && sudo setfont latarcyrheb-sun32
+# İsteğe bağlı eski boyut:
+sudo setfont
+```
+
+`setfont` çoğunlukla sessizdir ve yalnızca konsolun yazı boyutunu **geçici** değiştirir; firewall ayarı yapmaz. Font mevcut değilse `/usr/lib/kbd/consolefonts/` altında yüklü seçeneklere bak. `loginctl` ile `Class=user`, `Type=tty`, `Active=yes`, `Remote=no` doğrulanmadan `apply` yapma. **`apply` ile `verify` arasında masaüstüne dönme.** `COMMITTED` ve `VERIFIED` aynı TTY'de görüldükten sonra test cihazında `Alt+F2` ile masaüstüne döndük; başka sistemlerde `Ctrl+Alt+F2` gerekebilir. Grafik VT numarası farklı olabilir.
+
+Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç.Ardından fiziksel `Ctrl+Alt+F3` konsolunda normal kullanıcıyla oturum aç. Grafik terminaldeki `/dev/pts/0` gerçek TTY değildir. Siyah konsolda:
 
 ```bash
 tty
