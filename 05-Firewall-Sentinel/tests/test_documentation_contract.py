@@ -35,6 +35,17 @@ class DocumentationContract(unittest.TestCase):
         self.assertIn('COMMITTED:', self.ar)
         self.assertIn('VERIFIED:', self.ar)
 
+    def test_html_table_inline_formatting_is_explicit(self):
+        # GitHub Flavored Markdown does not process Markdown markers inside
+        # block-level raw HTML tables. Use <strong>/<code> rather than **/`.
+        self.assertEqual(self.en_tr.count('<table>'), 70)
+        for tag in ('p', 'h3'):
+            pattern = rf'<{tag}(?:\\s[^>]*)?>(.*?)</{tag}>'
+            for match in re.finditer(pattern, self.en_tr, re.DOTALL):
+                text = re.sub(r'<code(?:\\s[^>]*)?>.*?</code>', '', match.group(1), flags=re.DOTALL)
+                self.assertNotIn('**', text, f'Unrendered bold Markdown in <{tag}>')
+                self.assertNotIn('`', text, f'Unrendered code Markdown in <{tag}>')
+
     def test_private_machine_identity_not_published(self):
         # Generalized privacy guards: no actual user home, hardware-specific Wi-Fi
         # interface identifiers or private connection UUID in tracked text.
