@@ -40,9 +40,9 @@ class DocumentationContract(unittest.TestCase):
         # block-level raw HTML tables. Use <strong>/<code> rather than **/`.
         self.assertEqual(self.en_tr.count('<table>'), 70)
         for tag in ('p', 'h3'):
-            pattern = rf'<{tag}(?:\\s[^>]*)?>(.*?)</{tag}>'
+            pattern = rf'<{tag}(?:\s[^>]*)?>(.*?)</{tag}>'
             for match in re.finditer(pattern, self.en_tr, re.DOTALL):
-                text = re.sub(r'<code(?:\\s[^>]*)?>.*?</code>', '', match.group(1), flags=re.DOTALL)
+                text = re.sub(r'<code(?:\s[^>]*)?>.*?</code>', '', match.group(1), flags=re.DOTALL)
                 self.assertNotIn('**', text, f'Unrendered bold Markdown in <{tag}>')
                 self.assertNotIn('`', text, f'Unrendered code Markdown in <{tag}>')
 
