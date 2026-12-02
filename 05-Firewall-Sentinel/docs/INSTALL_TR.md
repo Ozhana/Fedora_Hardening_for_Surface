@@ -36,7 +36,8 @@ Sırasıyla SHA-256, Python testleri, `sudo`, gerçek `nft --check` (uygulamadan
 - `Ctrl+Alt+F3` → `fedora login:` → normal kullanıcı hesabıyla giriş. Surface cihazlarda Fn/F tuşu davranışı değişebilir.
 - Grafik terminalde `Ctrl+Alt+F3` çalışmazsa orada bir defa `sudo chvt 3` kullan; **`apply` için yeniden grafik terminale dönme**.
 - HiDPI / Surface cihazda TTY yazısı küçükse siyah konsola normal kullanıcıyla girişten sonra `tty` çıktısı `/dev/tty3` iken `test -f /usr/lib/kbd/consolefonts/latarcyrheb-sun32.psfu.gz && sudo setfont latarcyrheb-sun32` kullan. Bu, firewall'u değiştirmeden konsol yazısını geçici büyütür; genellikle sessiz biter. `sudo setfont` varsayılan fonta döner. Font yoksa `/usr/lib/kbd/consolefonts/` klasörünü incele.
-- `apply` ve bağımsız `verify` komutları **aynı etkin TTY'de** tamamlanmalıdır. `COMMITTED` ve `VERIFIED` görüldükten sonra test cihazında `Alt+F2` ile grafik masaüstüne dönüldü; `Ctrl+Alt+F2` de gerekebilir. Grafik VT konumu değişebilir.- `Ctrl+Alt+F3` → `fedora login:` → normal kullanıcı hesabıyla giriş. Surface cihazlarda Fn/F tuşu davranışı değişebilir.
+- `apply` ve bağımsız `verify` komutları **aynı etkin TTY'de** tamamlanmalıdır. `COMMITTED` ve `VERIFIED` görüldükten sonra test cihazında `Alt+F2` ile grafik masaüstüne dönüldü; `Ctrl+Alt+F2` de gerekebilir. Grafik VT konumu değişebilir.
+- `Ctrl+Alt+F3` → `fedora login:` → normal kullanıcı hesabıyla giriş. Surface cihazlarda Fn/F tuşu davranışı değişebilir.
 - Aynı TTY'de `tty`: `/dev/tty3` vb. (grafik terminaldeki `/dev/pts/0` **uygun değildir**).
 - `loginctl show-session self -p Class -p Type -p Active -p Remote -p Seat` → `Class=user`, `Type=tty`, `Active=yes`, `Remote=no`, `Seat=seat0`.
 - `sudo /usr/bin/python3 -I /usr/local/libexec/aegis/firewall-sentinel/aegis-firewall-sentinel.py apply`.
