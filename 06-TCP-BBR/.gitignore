@@ -1,0 +1,8 @@
+# Keep private host evidence and temporary Python bytecode out of the public repository.
+__pycache__/
+*.pyc
+*.log
+*.tmp
+reports/
+private-evidence/
+.env
